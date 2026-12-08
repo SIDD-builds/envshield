@@ -1,0 +1,59 @@
+{
+  "name": "envshield",
+  "version": "1.0.0",
+  "description": "Validate, type and protect your environment variables at startup. Zero dependencies.",
+  "keywords": [
+    "env",
+    "environment",
+    "environment-variables",
+    "dotenv",
+    "validation",
+    "config",
+    "schema",
+    "typescript",
+    "express"
+  ],
+  "homepage": "https://github.com/SIDD-builds/envshield#readme",
+  "bugs": {
+    "url": "https://github.com/SIDD-builds/envshield/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SIDD-builds/envshield.git"
+  },
+  "license": "MIT",
+  "author": "Siddhanth Shiraguppi",
+  "main": "./src/index.js",
+  "module": "./src/index.mjs",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./src/index.mjs",
+      "require": "./src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "index.d.ts",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "test:types": "tsc -p typecheck/tsconfig.json",
+    "lint": "eslint .",
+    "check": "npm run lint && npm test && npm run test:types",
+    "prepublishOnly": "npm run check"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "typescript": "^5.9.3"
+  }
+}

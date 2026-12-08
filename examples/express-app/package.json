@@ -1,0 +1,14 @@
+{
+  "name": "envshield-express-example",
+  "private": true,
+  "description": "Example Express app that validates its config with envshield",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file=.env server.js",
+    "env:example": "node config.js --write-example"
+  },
+  "dependencies": {
+    "envshield": "file:../..",
+    "express": "^4.21.0"
+  }
+}
