@@ -6,7 +6,7 @@
 npm run check            # lint + tests + types
 npm pack --dry-run       # confirm only src/, index.d.ts, README, LICENSE, CHANGELOG, package.json
 npm login                # once per machine
-npm publish              # prepublishOnly runs `npm run check` again
+npm publish              # public access is set in publishConfig; prepublishOnly runs `npm run check` again
 git tag v1.0.0
 git push origin v1.0.0
 ```

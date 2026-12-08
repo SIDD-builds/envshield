@@ -1,6 +1,6 @@
 # envshield
 
-[![npm version](https://img.shields.io/npm/v/envshield.svg)](https://www.npmjs.com/package/envshield)
+[![npm version](https://img.shields.io/npm/v/@siddd18/envshield.svg)](https://www.npmjs.com/package/@siddd18/envshield)
 [![CI](https://github.com/SIDD-builds/envshield/actions/workflows/ci.yml/badge.svg)](https://github.com/SIDD-builds/envshield/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![dependencies: 0](https://img.shields.io/badge/dependencies-0-brightgreen.svg)
@@ -42,7 +42,7 @@ env.DATABSE_URL;   // ReferenceError: "DATABSE_URL" is not in your env schema. D
 ## Installation
 
 ```bash
-npm install envshield
+npm install @siddd18/envshield
 ```
 
 Requires Node.js 18 or newer. envshield only validates; it doesn't read `.env` files. Load them with
@@ -52,8 +52,8 @@ Node's built-in `node --env-file=.env app.js` (Node 20.6+) or with [`dotenv`](ht
 
 ```js
 // config.js
-const { envshield, port, url, str, bool, list, oneOf } = require('envshield');
-// or: import { envshield, port, url, str, bool, list, oneOf } from 'envshield';
+const { envshield, port, url, str, bool, list, oneOf } = require('@siddd18/envshield');
+// or: import { envshield, port, url, str, bool, list, oneOf } from '@siddd18/envshield';
 
 module.exports = envshield({
   NODE_ENV: oneOf(['development', 'production', 'test'], { default: 'development' }),
@@ -89,7 +89,7 @@ Notice that `JWT_SECRET`'s value is not printed, because it's marked `secret`.
 
 ```js
 const express = require('express');
-const { envshield, port, url, list, bool } = require('envshield');
+const { envshield, port, url, list, bool } = require('@siddd18/envshield');
 
 const env = envshield(
   {
@@ -169,7 +169,7 @@ Create your own validator. `parse` receives the trimmed string (and the options 
 returns the converted value or throws an `Error` whose message says what's wrong.
 
 ```js
-const { makeValidator } = require('envshield');
+const { makeValidator } = require('@siddd18/envshield');
 
 const duration = makeValidator('duration', (raw) => {
   const match = /^(\d+)(ms|s|m|h)$/.exec(raw);
@@ -201,7 +201,7 @@ DATABASE_URL=
 ### `EnvShieldError`
 
 ```js
-const { envshield, EnvShieldError } = require('envshield');
+const { envshield, EnvShieldError } = require('@siddd18/envshield');
 
 try {
   envshield(schema);
@@ -217,7 +217,7 @@ try {
 Types are included and inferred from the schema, so there's nothing to declare twice:
 
 ```ts
-import { envshield, port, url, oneOf } from 'envshield';
+import { envshield, port, url, oneOf } from '@siddd18/envshield';
 
 const env = envshield({
   NODE_ENV: oneOf(['development', 'production'], { default: 'development' }),

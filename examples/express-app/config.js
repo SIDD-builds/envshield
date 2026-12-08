@@ -1,7 +1,7 @@
 'use strict';
 
 // All configuration lives here. Import `env` anywhere else in the app.
-const { envshield, generateExample, oneOf, port, url, str, bool, list, num } = require('envshield');
+const { envshield, generateExample, oneOf, port, url, str, bool, list, num } = require('@siddd18/envshield');
 
 const schema = {
   NODE_ENV: oneOf(['development', 'production', 'test'], { default: 'development' }),

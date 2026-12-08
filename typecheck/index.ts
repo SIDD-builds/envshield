@@ -1,5 +1,5 @@
 // Compile-time checks for index.d.ts. Checked by `npm run test:types`.
-import envshield, { str, num, port, bool, url, list, oneOf, json, makeValidator, generateExample } from 'envshield';
+import envshield, { str, num, port, bool, url, list, oneOf, json, makeValidator, generateExample } from '@siddd18/envshield';
 
 const env = envshield({
   NODE_ENV: oneOf(['development', 'production', 'test'], { default: 'development' }),

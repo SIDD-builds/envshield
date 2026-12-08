@@ -1,5 +1,5 @@
 {
-  "name": "envshield",
+  "name": "@siddd18/envshield",
   "version": "1.0.0",
   "description": "Validate, type and protect your environment variables at startup. Zero dependencies.",
   "keywords": [
@@ -42,6 +42,9 @@
   "sideEffects": false,
   "engines": {
     "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "test": "node --test",
